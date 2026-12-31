@@ -1,27 +1,17 @@
-# 🎲 Fichas de RPG
+# Fichas de RPG
 
-Aplicação web em **React** com fichas de personagem interativas para três sistemas de RPG de mesa:
+App de fichas de personagem para **D&D 5e, Vampiro: A Máscara V5, Call of Cthulhu 7e e Alien RPG**, com rolagem de dados, mesa de dados em 3D e guias de cada sistema.
 
-- **Dungeons & Dragons 5e**
-- **Vampiro: A Máscara V5**
-- **Call of Cthulhu 7e**
+- `index.html` — site com a mesa de dados 3D, o Portal dos Mundos e os guias
+- `fichas/` — o app de fichas
+- `manifest.webmanifest` e `sw.js` — deixam o app instalável e funcionando offline
 
-## Funcionalidades
+## Publicar no GitHub Pages
+1. Envie todos estes arquivos para a raiz do repositório (branch `main`).
+2. No repositório: **Settings → Pages → Build and deployment → Deploy from a branch → main / (root) → Save**.
+3. Em 1–2 minutos o app fica em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
 
-- Cálculos automáticos (modificadores de atributos, bônus de proficiência, perícias, pontos de vida etc.)
-- Interface responsiva, funciona no celular e no computador
-- Fichas salvas no navegador (localStorage)
-- Tema escuro inspirado em pergaminho/fantasia
+## Gerar o APK (Android)
+Abra https://www.pwabuilder.com, cole o endereço do GitHub Pages e escolha **Android → Generate**.
 
-## Como usar
-
-Basta abrir o arquivo `index.html` no navegador — o app já está empacotado em um único arquivo, sem necessidade de instalação.
-
-Também pode ser publicado no **GitHub Pages** (Settings → Pages → Branch `main`).
-
-## Tecnologias
-
-React · JavaScript · HTML · CSS
-
----
-Desenvolvido por [Fernando de Morais](https://github.com/f91-brazilian) · F91Lab
+Bibliotecas incluídas: Preact, Three.js e Cannon.js (licença MIT).

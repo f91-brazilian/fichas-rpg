@@ -1,0 +1,23 @@
+{
+  "name": "Fichas de RPG",
+  "short_name": "Fichas RPG",
+  "description": "Fichas de personagem interativas para D&D 5e, Vampiro V5, Call of Cthulhu 7e e Alien RPG, com rolagem de dados e mesa 3D.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./fichas/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d0a12",
+  "theme_color": "#0d0a12",
+  "categories": ["games", "entertainment", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Minhas fichas", "url": "./fichas/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mesa de dados 3D", "url": "./#dados", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
