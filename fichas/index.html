@@ -393,4 +393,262 @@ react-dom/cjs/react-dom-client.production.js:
 
 </script>
 
-<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{}));</script></body></html>
+<script>
+/* Fichas de RPG — explicação de atributos e perícias (ícone ⓘ ao lado de cada nome) */
+(function () {
+  'use strict';
+  var D = {
+    dnd: {
+      cor: '#e8b64c',
+      itens: {
+        'Força': ['Atributo', 'Poder físico bruto. Usada para atacar com armas corpo a corpo, levantar, empurrar, agarrar e nos testes de Atletismo. Define quanto peso você carrega.'],
+        'Destreza': ['Atributo', 'Agilidade, reflexos e equilíbrio. Usada para ataques à distância e com armas de acuidade, para a Iniciativa, para a CA com armadura leve e em Acrobacia, Furtividade e Prestidigitação.'],
+        'Constituição': ['Atributo', 'Saúde e resistência. Soma seus pontos de vida a cada nível e ajuda a manter a concentração em magias quando você sofre dano.'],
+        'Inteligência': ['Atributo', 'Raciocínio, memória e conhecimento. Atributo de conjuração do Mago e base de Arcanismo, História, Investigação, Natureza e Religião.'],
+        'Sabedoria': ['Atributo', 'Percepção, intuição e força de vontade. Atributo de conjuração de Clérigo, Druida e Patrulheiro e base de Percepção, Intuição, Medicina, Sobrevivência e Adestrar Animais.'],
+        'Carisma': ['Atributo', 'Presença, personalidade e poder de convencer. Atributo de conjuração de Bardo, Bruxo, Feiticeiro e Paladino e base de Enganação, Intimidação, Atuação e Persuasão.'],
+        'Acrobacia': ['Perícia · Destreza', 'Manter o equilíbrio em superfícies difíceis, fazer piruetas e cambalhotas ou escapar de uma queda.'],
+        'Adestrar Animais': ['Perícia · Sabedoria', 'Acalmar um animal, perceber o que ele sente ou controlar uma montaria assustada.'],
+        'Arcanismo': ['Perícia · Inteligência', 'Conhecimento sobre magias, itens mágicos, símbolos arcanos e os planos de existência.'],
+        'Atletismo': ['Perícia · Força', 'Escalar, saltar, nadar, agarrar e empurrar.'],
+        'Atuação': ['Perícia · Carisma', 'Entreter uma plateia com música, dança, teatro ou narração.'],
+        'Enganação': ['Perícia · Carisma', 'Mentir de forma convincente, esconder a verdade e se passar por outra pessoa.'],
+        'Furtividade': ['Perícia · Destreza', 'Mover-se sem ser visto nem ouvido e esconder-se de inimigos.'],
+        'História': ['Perícia · Inteligência', 'Lembrar de eventos históricos, reinos antigos, guerras e lendas.'],
+        'Intimidação': ['Perícia · Carisma', 'Influenciar alguém com ameaças ou demonstrações de força.'],
+        'Intuição': ['Perícia · Sabedoria', 'Perceber as verdadeiras intenções de alguém e notar uma mentira.'],
+        'Investigação': ['Perícia · Inteligência', 'Procurar pistas, deduzir conclusões e encontrar armadilhas e passagens secretas.'],
+        'Medicina': ['Perícia · Sabedoria', 'Estabilizar um aliado que está morrendo e diagnosticar doenças.'],
+        'Natureza': ['Perícia · Inteligência', 'Conhecimento sobre terrenos, plantas, animais e clima.'],
+        'Percepção': ['Perícia · Sabedoria', 'Notar o que acontece ao redor: ouvir passos, ver um inimigo escondido. É a base da Percepção Passiva.'],
+        'Persuasão': ['Perícia · Carisma', 'Convencer pessoas com educação, tato e bons argumentos.'],
+        'Prestidigitação': ['Perícia · Destreza', 'Truques de mão: bater carteiras, plantar ou esconder objetos.'],
+        'Religião': ['Perícia · Inteligência', 'Conhecimento sobre deuses, ritos, orações, símbolos sagrados e cultos.'],
+        'Sobrevivência': ['Perícia · Sabedoria', 'Seguir rastros, caçar, guiar o grupo em terras selvagens e prever o tempo.'],
+        'Iniciativa': ['Combate', 'Define a ordem dos turnos no combate. É o modificador de Destreza; role d20 + Iniciativa no início da luta.'],
+        'Perc. Passiva': ['Combate', 'Sua atenção sem rolar dados: 10 + modificador de Percepção. O Mestre compara com a Furtividade dos inimigos.'],
+        'Bônus Prof.': ['Identidade', 'Bônus de proficiência: somado aos testes, ataques e salvaguardas em que você é treinado. Sobe com o nível (+2 a +6).'],
+        'Dado de Vida': ['Identidade', 'Dado que sua classe usa para ganhar pontos de vida a cada nível e para se curar em descansos curtos.'],
+        'Atributo de Conjuração': ['Magia', 'O atributo que move suas magias. Ele define a CD que os alvos precisam vencer e o seu bônus de ataque mágico.'],
+        'CD de Magia': ['Magia', '8 + bônus de proficiência + modificador do atributo de conjuração. É o número que o alvo precisa tirar para resistir.']
+      }
+    },
+    v5: {
+      cor: '#e0485e',
+      itens: {
+        'Força': ['Atributo físico', 'Potência muscular: levantar, quebrar, empurrar e o dano de socos e armas brancas.'],
+        'Destreza': ['Atributo físico', 'Coordenação e reflexos: mira, furtividade, dirigir e esquivar.'],
+        'Vigor': ['Atributo físico', 'Resistência do corpo. Define a sua Saúde e ajuda a aguentar dor, cansaço e venenos.'],
+        'Carisma': ['Atributo social', 'Charme e presença: inspirar, seduzir e fazer os outros gostarem de você.'],
+        'Manipulação': ['Atributo social', 'Levar as pessoas a fazer o que você quer: mentir, negociar e convencer com segundas intenções.'],
+        'Compostura': ['Atributo social', 'Manter a calma sob pressão. Define a Força de Vontade junto com Resolução e ajuda a resistir ao frenesi.'],
+        'Inteligência': ['Atributo mental', 'Memória, conhecimento e raciocínio lógico. Usada em pesquisa, ciências e ocultismo.'],
+        'Raciocínio': ['Atributo mental', 'Pensar rápido e reagir a imprevistos. Usado para notar emboscadas e em decisões de segundos.'],
+        'Resolução': ['Atributo mental', 'Foco e determinação. Define a Força de Vontade junto com Compostura e ajuda em tarefas longas.'],
+        'Atletismo': ['Perícia física', 'Correr, saltar, escalar, nadar e aguentar esforço.'],
+        'Briga': ['Perícia física', 'Lutar desarmado ou com garras e presas, incluindo agarrar e morder.'],
+        'Ofícios': ['Perícia física', 'Criar e consertar coisas com as mãos: arte, carpintaria, costura, mecânica básica.'],
+        'Condução': ['Perícia física', 'Dirigir carros e motos em situações de risco, como fugas e perseguições.'],
+        'Armas de Fogo': ['Perícia física', 'Usar pistolas, rifles e escopetas e cuidar das armas.'],
+        'Roubo': ['Perícia física', 'Abrir fechaduras, desarmar alarmes, bater carteiras e invadir lugares.'],
+        'Armas Brancas': ['Perícia física', 'Lutar com facas, espadas, tacos e estacas.'],
+        'Furtividade': ['Perícia física', 'Mover-se sem ser notado, seguir alguém e se esconder nas sombras.'],
+        'Sobrevivência': ['Perícia física', 'Sobreviver longe da cidade: achar abrigo do sol, rastrear e se orientar.'],
+        'Empatia c/ Animais': ['Perícia social', 'Entender, acalmar e treinar animais, que costumam ter medo de vampiros.'],
+        'Etiqueta': ['Perícia social', 'Saber se comportar em qualquer ambiente, das cortes da Camarilla às festas da alta sociedade.'],
+        'Percepção': ['Perícia social', 'Ler emoções e intenções e perceber quando alguém mente (Insight no livro).'],
+        'Intimidação': ['Perícia social', 'Assustar, ameaçar e coagir com palavras, presença física ou violência implícita.'],
+        'Liderança': ['Perícia social', 'Inspirar, comandar e manter a lealdade de um grupo.'],
+        'Performance': ['Perícia social', 'Atuar, cantar, dançar, tocar ou discursar diante de uma plateia.'],
+        'Persuasão': ['Perícia social', 'Convencer alguém com argumentos, charme e retórica.'],
+        'Malandragem': ['Perícia social', 'Conhecer as ruas: gírias, quem vende o quê e onde conseguir armas, informação e favores.'],
+        'Sutileza': ['Perícia social', 'Mentir, enganar e sustentar disfarces. Essencial para manter a Máscara.'],
+        'Acadêmicos': ['Perícia mental', 'Conhecimento acadêmico: história, literatura, artes, direito e línguas.'],
+        'Percepção (Notar)': ['Perícia mental', 'Perceber o ambiente e o perigo: notar emboscadas, ouvir passos, sentir que algo está errado.'],
+        'Finanças': ['Perícia mental', 'Lidar com dinheiro, investimentos e até lavagem de dinheiro.'],
+        'Investigação': ['Perícia mental', 'Encontrar pistas, seguir rastros de papel e resolver mistérios.'],
+        'Medicina': ['Perícia mental', 'Tratar ferimentos de mortais, diagnosticar doenças e entender o corpo, inclusive o de um vampiro.'],
+        'Ocultismo': ['Perícia mental', 'Conhecimento sobre o sobrenatural, magia e lendas vampíricas.'],
+        'Política': ['Perícia mental', 'Entender e jogar o jogo do poder entre mortais e entre os Membros.'],
+        'Ciências': ['Perícia mental', 'Química, física, biologia e pesquisas científicas.'],
+        'Tecnologia': ['Perícia mental', 'Computadores, redes, celulares, hacking e eletrônica moderna.'],
+        'Fome (0–5)': ['Recurso', 'A sede de sangue. Cada ponto de Fome troca um dado normal por um dado de Fome na parada, que pode causar crítico sujo ou falha bestial.'],
+        'Humanidade (0–10)': ['Recurso', 'O quanto você ainda é humano. Cai quando você comete atos monstruosos e afeta sua aparência e seu controle sobre a Besta.'],
+        'Potência de Sangue (0–10)': ['Recurso', 'A força do seu sangue. Aumenta o poder das Disciplinas e da cura, mas torna a alimentação mais difícil.']
+      }
+    },
+    coc: {
+      cor: '#5fd3bf',
+      itens: {
+        'FOR': ['Característica · Força', 'Poder muscular: levantar, empurrar e o Bônus de Dano em combate corpo a corpo.'],
+        'CON': ['Característica · Constituição', 'Saúde e resistência a doenças, venenos e cansaço. Entra no cálculo dos Pontos de Vida.'],
+        'TAM': ['Característica · Tamanho', 'Altura e massa corporal. Entra nos Pontos de Vida, no Bônus de Dano e no Corpo.'],
+        'DES': ['Característica · Destreza', 'Agilidade e reflexos. Define quem age primeiro no combate e a base de Esquivar.'],
+        'APA': ['Característica · Aparência', 'Atratividade e carisma físico. Ajuda em primeiras impressões e na perícia Charme.'],
+        'INT': ['Característica · Inteligência', 'Raciocínio e dedução. Define os pontos de perícias pessoais e testes de ideia.'],
+        'POD': ['Característica · Poder', 'Força de vontade e afinidade com o sobrenatural. Define a Sanidade inicial e os Pontos de Magia.'],
+        'EDU': ['Característica · Educação', 'Conhecimento formal e experiência de vida. Base da Língua Nativa e dos pontos de perícias da ocupação.'],
+        'SORTE': ['Sorte', 'A sorte do investigador. Pode ser gasta para melhorar rolagens e é testada quando o acaso decide algo.'],
+        'SANIDADE': ['Sanidade', 'Estabilidade mental. Cai ao ver horrores e o Mythos; ao perder muitos pontos, o investigador enlouquece por um tempo.'],
+        'Contabilidade': ['Perícia', 'Entender livros contábeis, notar fraudes e seguir o caminho do dinheiro.'],
+        'Antropologia': ['Perícia', 'Identificar e entender culturas, costumes e rituais.'],
+        'Avaliar': ['Perícia', 'Estimar o valor de antiguidades, joias e obras de arte e perceber falsificações.'],
+        'Arqueologia': ['Perícia', 'Datar e identificar artefatos antigos e reconhecer ruínas.'],
+        'Charme': ['Perícia', 'Conquistar alguém com simpatia, sedução ou bajulação.'],
+        'Escalar': ['Perícia', 'Subir em paredes, árvores, penhascos e cordas.'],
+        'Crédito': ['Perícia', 'Riqueza e status do investigador. Define o padrão de vida e o que ele consegue comprar.'],
+        'Mitos de Cthulhu': ['Perícia', 'Conhecimento sobre os horrores cósmicos. Não pode ser comprada na criação e reduz a Sanidade máxima.'],
+        'Disfarce': ['Perícia', 'Mudar aparência, voz e trejeitos para se passar por outra pessoa.'],
+        'Esquivar': ['Perícia', 'Desviar de ataques corpo a corpo e de perigos repentinos. Começa em DES ÷ 2.'],
+        'Dirigir': ['Perícia', 'Conduzir carros e caminhões, inclusive em perseguições.'],
+        'Eletricidade': ['Perícia', 'Reparar e operar equipamentos elétricos: rádios, geradores, fiação.'],
+        'Lábia': ['Perícia', 'Enganar com conversa rápida e mentiras convincentes.'],
+        'Luta (Briga)': ['Perícia', 'Combate corpo a corpo com punhos, chutes ou armas improvisadas.'],
+        'Armas de Fogo (Pistola)': ['Perícia', 'Disparar revólveres e pistolas.'],
+        'Armas de Fogo (Rifle/Espingarda)': ['Perícia', 'Usar rifles e espingardas.'],
+        'Primeiros Socorros': ['Perícia', 'Tratar ferimentos rapidamente e estabilizar quem está morrendo. Recupera 1 ponto de vida.'],
+        'História': ['Perícia', 'Conhecer eventos passados, lugares e pessoas importantes.'],
+        'Intimidação': ['Perícia', 'Assustar ou coagir alguém com ameaças ou força.'],
+        'Saltar': ['Perícia', 'Pular obstáculos e cair de alturas sem se machucar.'],
+        'Direito': ['Perícia', 'Conhecimento de leis, tribunais e procedimentos legais.'],
+        'Biblioteca': ['Perícia', 'Encontrar livros, jornais e documentos em bibliotecas e arquivos.'],
+        'Escutar': ['Perícia', 'Ouvir sons, conversas atrás da porta e passos se aproximando.'],
+        'Arrombamento': ['Perícia', 'Abrir fechaduras, cofres e trancas.'],
+        'Mecânica': ['Perícia', 'Reparar máquinas, motores e mecanismos.'],
+        'Medicina': ['Perícia', 'Diagnosticar e tratar doenças e ferimentos graves.'],
+        'Mundo Natural': ['Perícia', 'Conhecimento popular sobre plantas, animais, clima e vida no campo.'],
+        'Navegação': ['Perícia', 'Encontrar o caminho com mapas, bússola e estrelas.'],
+        'Ocultismo': ['Perícia', 'Magia popular, sociedades secretas e superstições. Não é o Mythos verdadeiro.'],
+        'Persuasão': ['Perícia', 'Convencer alguém com argumentos lógicos e conversa paciente.'],
+        'Psicologia': ['Perícia', 'Perceber intenções e emoções de uma pessoa e se ela está mentindo.'],
+        'Psicanálise': ['Perícia', 'Tratar traumas mentais e ajudar outro investigador a recuperar Sanidade.'],
+        'Montaria': ['Perícia', 'Montar e controlar cavalos e outros animais.'],
+        'Punga': ['Perícia', 'Truques de mão, bater carteiras e esconder objetos.'],
+        'Observar': ['Perícia', 'Notar detalhes: uma porta secreta, uma pista escondida, um rosto na janela.'],
+        'Furtividade': ['Perícia', 'Mover-se em silêncio e se esconder.'],
+        'Nadar': ['Perícia', 'Nadar e evitar o afogamento.'],
+        'Arremessar': ['Perícia', 'Lançar objetos com precisão: facas, pedras, granadas.'],
+        'Rastrear': ['Perícia', 'Seguir pegadas e rastros de pessoas e animais.'],
+        'Bônus de Dano': ['Derivado', 'Dano extra nos ataques corpo a corpo, calculado por FOR + TAM.'],
+        'Corpo (Build)': ['Derivado', 'Porte físico, calculado por FOR + TAM. Usado em manobras de luta e perseguições.'],
+        'Deslocamento': ['Derivado', 'Velocidade de movimento, baseada em FOR, DES e TAM e reduzida pela idade.']
+      }
+    },
+    alien: {
+      cor: '#7ee081',
+      itens: {
+        'Força': ['Atributo', 'Poder físico e resistência. Define a sua Vida e é base de Maquinário Pesado, Resistência e Combate Corpo a Corpo.'],
+        'Agilidade': ['Atributo', 'Rapidez e coordenação. Base de Combate à Distância, Mobilidade e Pilotagem.'],
+        'Raciocínio': ['Atributo', 'Inteligência e percepção. Base de Observação, Sobrevivência e Tecnologia.'],
+        'Empatia': ['Atributo', 'Presença e trato com pessoas. Base de Comando, Manipulação e Primeiros Socorros.'],
+        'Maquinário Pesado': ['Perícia · Força', 'Operar, consertar ou forçar máquinas pesadas: empilhadeiras, portas travadas, motores.'],
+        'Resistência': ['Perícia · Força', 'Aguentar frio, calor, fome, falta de ar e esforço prolongado.'],
+        'Combate Corpo a Corpo': ['Perícia · Força', 'Lutar de perto, com as mãos ou com armas brancas.'],
+        'Combate à Distância': ['Perícia · Agilidade', 'Atirar com pistolas, rifles de pulso e lança-chamas.'],
+        'Mobilidade': ['Perícia · Agilidade', 'Correr, pular, se esquivar e escapar de perigos e criaturas.'],
+        'Pilotagem': ['Perícia · Agilidade', 'Pilotar naves e dirigir veículos em situações de risco.'],
+        'Observação': ['Perícia · Raciocínio', 'Notar perigos, movimento no sensor e detalhes escondidos.'],
+        'Sobrevivência': ['Perícia · Raciocínio', 'Sobreviver em ambientes hostis e resistir a ameaças do meio.'],
+        'Tecnologia': ['Perícia · Raciocínio', 'Usar e consertar computadores, sensores e equipamentos.'],
+        'Comando': ['Perícia · Empatia', 'Dar ordens e manter o grupo unido, inclusive para reduzir o Estresse dos outros.'],
+        'Manipulação': ['Perícia · Empatia', 'Convencer, enganar ou pressionar alguém a fazer o que você quer.'],
+        'Primeiros Socorros': ['Perícia · Empatia', 'Tratar ferimentos e salvar quem está com um ferimento crítico.'],
+        'Agenda Pessoal': ['Personagem', 'O objetivo secreto do seu personagem nesta sessão. Cumprir a agenda rende Pontos de História.'],
+        'Parceiro (Buddy)': ['Personagem', 'Alguém do grupo em quem você confia.'],
+        'Rival': ['Personagem', 'Alguém do grupo de quem você desconfia ou com quem compete.'],
+        'Talentos': ['Personagem', 'Habilidades especiais da sua carreira que dão vantagens em situações específicas.'],
+        'Ferimentos Críticos': ['Condição', 'Lesões graves sofridas quando a Vida chega a zero. Algumas são fatais sem tratamento.']
+      }
+    }
+  };
+
+  var css = '.frpg-i{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:6px;border-radius:50%;border:1px solid currentColor;font:700 11px/1 Georgia,serif;font-style:italic;opacity:.6;cursor:help;vertical-align:middle;user-select:none;-webkit-user-select:none;flex:none}' +
+    '.frpg-i:hover,.frpg-i:focus-visible{opacity:1;outline:none}' +
+    '#frpg-tip{position:fixed;z-index:99999;max-width:320px;padding:14px 16px 14px;border-radius:12px;background:#17121d;color:#ece6f3;box-shadow:0 14px 40px rgba(0,0,0,.55);border:1px solid #3a2c52;font:15px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}' +
+    '#frpg-tip b{display:block;font-size:17px;margin:0 24px 2px 0}' +
+    '#frpg-tip small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-bottom:8px}' +
+    '#frpg-tip button{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer;opacity:.7}' +
+    '@media(max-width:600px){#frpg-tip{left:12px!important;right:12px!important;top:auto!important;bottom:12px!important;max-width:none}}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  function sistema() {
+    var h = document.querySelector('#root h1');
+    var t = h ? h.textContent : '';
+    if (/Dungeons/i.test(t)) return 'dnd';
+    if (/Vampiro/i.test(t)) return 'v5';
+    if (/Cthulhu/i.test(t)) return 'coc';
+    if (/Alien/i.test(t)) return 'alien';
+    return null;
+  }
+
+  var tip = null;
+  function fechar() { if (tip) { tip.remove(); tip = null; } }
+  function abrir(icon, nome, dado, cor) {
+    fechar();
+    tip = document.createElement('div');
+    tip.id = 'frpg-tip'; tip.setAttribute('role', 'dialog'); tip.setAttribute('aria-label', nome);
+    tip.style.borderColor = cor;
+    var b = document.createElement('b'); b.textContent = nome; b.style.color = cor;
+    var s = document.createElement('small'); s.textContent = dado[0];
+    var p = document.createElement('div'); p.textContent = dado[1];
+    var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Fechar'); x.textContent = '×';
+    x.addEventListener('click', function (e) { e.stopPropagation(); fechar(); });
+    tip.appendChild(x); tip.appendChild(b); tip.appendChild(s); tip.appendChild(p);
+    document.body.appendChild(tip);
+    var r = icon.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = Math.min(Math.max(8, r.left - 20), innerWidth - w - 8);
+    var top = r.bottom + 8; if (top + h > innerHeight - 8) top = Math.max(8, r.top - h - 8);
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
+  document.addEventListener('pointerdown', function (e) { if (tip && !tip.contains(e.target) && !(e.target.classList && e.target.classList.contains('frpg-i'))) fechar(); }, true);
+
+  function marcar() {
+    var sys = sistema(), root = document.getElementById('root');
+    if (!root) return;
+    if (!sys) return;
+    var dic = D[sys];
+    root.querySelectorAll('span,button,strong').forEach(function (el) {
+      if (el.closest('option,select,textarea,#frpg-tip')) return;
+      var txt = '';
+      el.childNodes.forEach(function (n) { if (n.nodeType === 3) txt += n.nodeValue; });
+      txt = txt.trim();
+      var dado = dic.itens[txt];
+      var icon = el.querySelector(':scope > .frpg-i');
+      if (!dado) { if (icon) icon.remove(); return; }
+      if (icon && icon.getAttribute('data-sys') === sys) return;
+      if (icon) icon.remove();
+      icon = document.createElement('span');
+      icon.className = 'frpg-i'; icon.textContent = 'i';
+      icon.setAttribute('role', 'button'); icon.setAttribute('tabindex', '0');
+      icon.setAttribute('aria-label', 'O que é ' + txt + '?');
+      icon.setAttribute('data-sys', sys);
+      var go = function (e) { e.preventDefault(); e.stopPropagation(); abrir(icon, txt, dado, dic.cor); };
+      icon.addEventListener('click', go);
+      icon.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+      icon.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') go(e); });
+      el.appendChild(icon);
+    });
+  }
+
+  var pend = false, obs = null;
+  function agendar() {
+    if (pend) return; pend = true;
+    requestAnimationFrame(function () {
+      pend = false;
+      if (obs) obs.disconnect();
+      try { marcar(); } catch (e) {}
+      var root = document.getElementById('root');
+      if (root && obs) obs.observe(root, { childList: true, subtree: true, characterData: true });
+    });
+  }
+  function iniciar() {
+    var root = document.getElementById('root');
+    if (!root) { setTimeout(iniciar, 200); return; }
+    obs = new MutationObserver(agendar);
+    obs.observe(root, { childList: true, subtree: true, characterData: true });
+    agendar();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();
+</script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{}));</script></body></html>
