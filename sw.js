@@ -1,5 +1,5 @@
 /* Fichas de RPG — service worker: funciona offline depois da primeira visita */
-const VERSION = 'frpg-v1';
+const VERSION = 'frpg-v2';
 const CORE = [
   './', './index.html', './fichas/', './fichas/index.html', './manifest.webmanifest',
   './js/runtime.js', './js/site.js', './js/frpg3d.js',
